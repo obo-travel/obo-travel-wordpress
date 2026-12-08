@@ -1,0 +1,249 @@
+# Copyright (C) 2026 One Booking Online
+# This file is distributed under the MIT.
+msgid ""
+msgstr ""
+"Project-Id-Version: OBO Travel hotel search 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/obo-travel/obo-travel-wordpress/issues\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-08T16:53:31+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: obo-travel\n"
+
+#. Plugin Name of the plugin
+#: obo-travel.php
+msgid "OBO Travel hotel search"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: obo-travel.php
+msgid "https://github.com/obo-travel/obo-travel-wordpress"
+msgstr ""
+
+#. Description of the plugin
+#: obo-travel.php
+msgid "A hotel search box, a trip budget box and a short list of weekend prices from One Booking Online, as shortcodes and blocks. No settings, no key, no cookie, no tracking."
+msgstr ""
+
+#. Author of the plugin
+#: obo-travel.php
+msgid "One Booking Online"
+msgstr ""
+
+#: includes/class-obo-travel-forms.php:31
+msgid "Hotel search"
+msgstr ""
+
+#: includes/class-obo-travel-forms.php:32
+#: assets/blocks-editor.js:74
+msgid "Destination"
+msgstr ""
+
+#: includes/class-obo-travel-forms.php:34
+msgid "Check-in"
+msgstr ""
+
+#: includes/class-obo-travel-forms.php:35
+msgid "Check-out"
+msgstr ""
+
+#: includes/class-obo-travel-forms.php:36
+msgid "Adults per room"
+msgstr ""
+
+#: includes/class-obo-travel-forms.php:37
+msgid "Rooms"
+msgstr ""
+
+#: includes/class-obo-travel-forms.php:42
+msgid "Search hotels"
+msgstr ""
+
+#: includes/class-obo-travel-forms.php:63
+#: assets/blocks-editor.js:86
+msgid "Any"
+msgstr ""
+
+#: includes/class-obo-travel-forms.php:69
+msgid "Beach"
+msgstr ""
+
+#: includes/class-obo-travel-forms.php:70
+msgid "Ski"
+msgstr ""
+
+#: includes/class-obo-travel-forms.php:71
+msgid "Party"
+msgstr ""
+
+#: includes/class-obo-travel-forms.php:72
+msgid "Spa"
+msgstr ""
+
+#: includes/class-obo-travel-forms.php:73
+msgid "Adults only"
+msgstr ""
+
+#: includes/class-obo-travel-forms.php:77
+msgid "Trip budget planner"
+msgstr ""
+
+#: includes/class-obo-travel-forms.php:78
+#: assets/blocks-editor.js:84
+msgid "Total budget"
+msgstr ""
+
+#: includes/class-obo-travel-forms.php:80
+#: assets/blocks-editor.js:85
+msgid "Nights"
+msgstr ""
+
+#: includes/class-obo-travel-forms.php:81
+#: assets/blocks-editor.js:86
+msgid "Stars"
+msgstr ""
+
+#: includes/class-obo-travel-forms.php:82
+msgid "Vibe"
+msgstr ""
+
+#: includes/class-obo-travel-forms.php:88
+msgid "Show trips"
+msgstr ""
+
+#. translators: %s: destination name.
+#: includes/class-obo-travel-weekends.php:60
+#, php-format
+msgid "Weekend prices in %s"
+msgstr ""
+
+#. translators: 1: check-in date, 2: check-out date.
+#: includes/class-obo-travel-weekends.php:66
+#, php-format
+msgid "%1$s to %2$s"
+msgstr ""
+
+#: includes/class-obo-travel-weekends.php:80
+msgid "Indicative, from tracked prices; the live price shows on the site."
+msgstr ""
+
+#: includes/class-obo-travel-weekends.php:336
+msgid "set a destination of 2 to 80 characters"
+msgstr ""
+
+#: includes/class-obo-travel-weekends.php:339
+msgid "nothing is fetched inside the admin area; view the page itself"
+msgstr ""
+
+#: includes/class-obo-travel-weekends.php:342
+msgid "no tracked weekend prices for this destination"
+msgstr ""
+
+#. translators: %s: short technical reason such as rate_limited.
+#: includes/class-obo-travel-weekends.php:346
+#, php-format
+msgid "the server gave no data (%s); the next try is in at most one hour"
+msgstr ""
+
+#. translators: %s: reason.
+#: includes/class-obo-travel-weekends.php:349
+#, php-format
+msgid "OBO Travel weekend prices: nothing shown, %s. Only people who can edit posts see this note."
+msgstr ""
+
+#: assets/blocks-editor.js:67
+msgid "Settings"
+msgstr ""
+
+#: assets/blocks-editor.js:74
+msgid "2 to 80 characters."
+msgstr ""
+
+#: assets/blocks-editor.js:75
+msgid "Currency"
+msgstr ""
+
+#: assets/blocks-editor.js:75
+msgid "Optional three letter code such as EUR."
+msgstr ""
+
+#: assets/blocks-editor.js:84
+msgid "100 to 100000, optional."
+msgstr ""
+
+#: assets/blocks-editor.js:94
+msgid "Weeks ahead"
+msgstr ""
+
+#: assets/blocks-editor.js:94
+msgid "1 to 26."
+msgstr ""
+
+#: blocks/budget-planner/block.json
+msgctxt "block title"
+msgid "OBO Travel budget planner"
+msgstr ""
+
+#: blocks/budget-planner/block.json
+msgctxt "block description"
+msgid "A trip budget box that opens the travel budget planner on One Booking Online in a new tab."
+msgstr ""
+
+#: blocks/budget-planner/block.json
+#: blocks/cheapest-weekends/block.json
+#: blocks/hotel-search/block.json
+msgctxt "block keyword"
+msgid "hotel"
+msgstr ""
+
+#: blocks/budget-planner/block.json
+msgctxt "block keyword"
+msgid "budget"
+msgstr ""
+
+#: blocks/budget-planner/block.json
+msgctxt "block keyword"
+msgid "trip"
+msgstr ""
+
+#: blocks/cheapest-weekends/block.json
+msgctxt "block title"
+msgid "OBO Travel weekend prices"
+msgstr ""
+
+#: blocks/cheapest-weekends/block.json
+msgctxt "block description"
+msgid "A short list of weekend prices for one destination from tracked prices, rendered on your server and cached for 12 hours."
+msgstr ""
+
+#: blocks/cheapest-weekends/block.json
+msgctxt "block keyword"
+msgid "weekend"
+msgstr ""
+
+#: blocks/cheapest-weekends/block.json
+msgctxt "block keyword"
+msgid "price"
+msgstr ""
+
+#: blocks/hotel-search/block.json
+msgctxt "block title"
+msgid "OBO Travel hotel search"
+msgstr ""
+
+#: blocks/hotel-search/block.json
+msgctxt "block description"
+msgid "A hotel search box that opens the search on One Booking Online in a new tab."
+msgstr ""
+
+#: blocks/hotel-search/block.json
+msgctxt "block keyword"
+msgid "search"
+msgstr ""
+
+#: blocks/hotel-search/block.json
+msgctxt "block keyword"
+msgid "travel"
+msgstr ""

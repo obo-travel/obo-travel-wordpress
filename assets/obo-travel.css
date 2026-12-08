@@ -1,0 +1,85 @@
+/* obo-travel 0.1.0: minimal styles. Fonts and colours come from the theme. */
+.obo-travel {
+	box-sizing: border-box;
+	max-width: 100%;
+	margin: 1em 0;
+	padding: 12px;
+	border: 1px solid rgba(128, 128, 128, 0.45);
+	border-radius: 8px;
+	font: inherit;
+	color: inherit;
+}
+.obo-travel *,
+.obo-travel *::before,
+.obo-travel *::after {
+	box-sizing: border-box;
+}
+.obo-travel__form {
+	display: grid;
+	gap: 10px;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 120px), 1fr));
+	margin: 0;
+}
+.obo-travel__form label {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	min-width: 0;
+}
+.obo-travel__wide,
+.obo-travel__button {
+	grid-column: 1 / -1;
+}
+.obo-travel__form input[type="text"],
+.obo-travel__form input[type="date"],
+.obo-travel__form input[type="number"],
+.obo-travel__form select {
+	font: inherit;
+	width: 100%;
+	min-width: 0;
+	max-width: 100%;
+}
+.obo-travel__vibes {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 14px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	min-width: 0;
+}
+.obo-travel__vibes legend {
+	width: 100%;
+	margin-bottom: 4px;
+	padding: 0;
+}
+.obo-travel__form .obo-travel__vibes label {
+	flex-direction: row;
+	align-items: center;
+	gap: 6px;
+}
+.obo-travel__button {
+	font: inherit;
+	cursor: pointer;
+}
+.obo-travel__title {
+	margin: 0 0 8px;
+	font-weight: bold;
+}
+.obo-travel__weekends {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.obo-travel__weekends li {
+	margin: 0 0 6px;
+	overflow-wrap: anywhere;
+}
+.obo-travel__price {
+	font-weight: bold;
+}
+.obo-travel__small {
+	margin: 8px 0 0;
+	font-size: 0.85em;
+	opacity: 0.8;
+}

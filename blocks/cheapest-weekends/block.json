@@ -1,0 +1,20 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "obo-travel/cheapest-weekends",
+	"version": "0.1.0",
+	"title": "OBO Travel weekend prices",
+	"category": "widgets",
+	"icon": "calendar-alt",
+	"description": "A short list of weekend prices for one destination from tracked prices, rendered on your server and cached for 12 hours.",
+	"keywords": [ "hotel", "weekend", "price" ],
+	"textdomain": "obo-travel",
+	"attributes": {
+		"destination": { "type": "string", "default": "" },
+		"weeks": { "type": "string", "default": "8" },
+		"currency": { "type": "string", "default": "" }
+	},
+	"supports": { "html": false, "align": [ "wide", "full" ] },
+	"editorScript": "obo-travel-blocks-editor",
+	"editorStyle": "obo-travel"
+}

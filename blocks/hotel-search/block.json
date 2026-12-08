@@ -1,0 +1,19 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "obo-travel/hotel-search",
+	"version": "0.1.0",
+	"title": "OBO Travel hotel search",
+	"category": "widgets",
+	"icon": "search",
+	"description": "A hotel search box that opens the search on One Booking Online in a new tab.",
+	"keywords": [ "hotel", "search", "travel" ],
+	"textdomain": "obo-travel",
+	"attributes": {
+		"destination": { "type": "string", "default": "" },
+		"currency": { "type": "string", "default": "" }
+	},
+	"supports": { "html": false, "align": [ "wide", "full" ] },
+	"editorScript": "obo-travel-blocks-editor",
+	"editorStyle": "obo-travel"
+}

@@ -1,0 +1,20 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "obo-travel/budget-planner",
+	"version": "0.1.0",
+	"title": "OBO Travel budget planner",
+	"category": "widgets",
+	"icon": "money-alt",
+	"description": "A trip budget box that opens the travel budget planner on One Booking Online in a new tab.",
+	"keywords": [ "hotel", "budget", "trip" ],
+	"textdomain": "obo-travel",
+	"attributes": {
+		"budget": { "type": "string", "default": "" },
+		"nights": { "type": "string", "default": "3" },
+		"stars": { "type": "string", "default": "0" }
+	},
+	"supports": { "html": false, "align": [ "wide", "full" ] },
+	"editorScript": "obo-travel-blocks-editor",
+	"editorStyle": "obo-travel"
+}
