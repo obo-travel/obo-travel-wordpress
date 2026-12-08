@@ -85,7 +85,7 @@ All visible strings use the text domain `obo-travel`. The template is `languages
 php tests/run.php
 ```
 
-No Composer, no PHPUnit and no WordPress download: `tests/wp-stubs.php` defines only the WordPress functions the plugin calls, and `wp_remote_post` answers from a queue of made-up answers. The tests cover the exact form actions and fields, escaping of hostile attributes and server answers, the exact JSON-RPC body and transport options, the cache times, the pending marker and the rule that a failure never replaces a good answer, every failure path, feeds, the admin area, uninstall, and a file hygiene check. The workflow lints every PHP file and runs the tests in the official PHP 8.1 to 8.4 images.
+No Composer, no PHPUnit and no WordPress download: `tests/wp-stubs.php` defines only the WordPress functions the plugin calls, and `wp_remote_post` answers from a queue of made-up answers. The tests cover the exact form actions and fields, escaping of hostile attributes and server answers, the exact JSON-RPC body and transport options, the cache times, the pending marker and the rule that a failure never replaces a good answer, every failure path, feeds, the admin area, uninstall, and a file hygiene check. The workflow lints every PHP file and runs the tests in the official PHP 8.1 to 8.5 images.
 
 ## Licence
 
