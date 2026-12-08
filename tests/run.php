@@ -317,6 +317,14 @@ test(
 		same( array( 'beach', 'ski', 'party', 'spa', 'adults_only' ), $vibes );
 		contains( 'Adults only', $html );
 		contains( '>Any<', $html );
+		contains( '<option value="3">3 and up</option>', $html );
+		contains( '<option value="4" selected>4 and up</option>', $html );
+		contains( '<option value="5">5</option>', $html );
+		$hint_id = $f['fields']['budget']['node']->getAttribute( 'aria-describedby' );
+		check( str_starts_with( $hint_id, 'obo-travel-budget-hint-' ), 'budget hint id' );
+		$hint = $f['doc']->getElementById( $hint_id );
+		check( null !== $hint, 'budget hint element' );
+		contains( 'In your own currency on the planner page; the lowest is about 100 US dollars, converted.', $hint->textContent );
 		check( isset( $GLOBALS['obo_test']['enqueued']['obo-travel-budget-planner'] ), 'planner script enqueued' );
 	}
 );
@@ -370,14 +378,14 @@ test(
 			),
 			json_decode( $call['args']['body'], true )
 		);
-		same( 10, $call['args']['timeout'] );
+		same( 5, $call['args']['timeout'] );
 		same( 0, $call['args']['redirection'] );
 		same( 8388608, $call['args']['limit_response_size'] );
 		same( 'application/json', $call['args']['headers']['Content-Type'] );
 		same( 'application/json', $call['args']['headers']['Accept'] );
 		same( 'obo-travel-wordpress/0.1.0 (+https://github.com/obo-travel/obo-travel-wordpress)', $call['args']['headers']['User-Agent'] );
 		contains( 'Weekend prices in Lisbon', $html );
-		contains( '<a href="https://onebookingonline.com/search?destination=Lisbon&#038;check_in=2027-05-14&#038;check_out=2027-05-16&#038;adults=2&#038;rooms=1" target="_blank" rel="noopener">Fri 14 May to Sun 16 May</a>', $html );
+		contains( '<a href="https://onebookingonline.com/search?destination=Lisbon&#038;check_in=2027-05-14&#038;check_out=2027-05-16&#038;adults=2&#038;rooms=1" target="_blank" rel="noopener noreferrer">Fri 14 May to Sun 16 May</a>', $html );
 		contains( '2027-05-14 to 2027-05-16', $html );
 		contains( '180 USD', $html );
 		contains( '200 USD', $html );
@@ -438,6 +446,106 @@ test(
 	}
 );
 
+test(
+	'weekends: rows link with noopener noreferrer only',
+	function () {
+		queue( tool_answer( fixture() ) );
+		$html = shortcode( 'obo_cheapest_weekends', array( 'destination' => 'Lisbon' ) );
+		same( count( fixture()['weekends'] ), substr_count( $html, 'rel="noopener noreferrer"' ) );
+		same( substr_count( $html, '<a ' ), substr_count( $html, 'rel="noopener noreferrer"' ) );
+	}
+);
+
+test(
+	'weekends: a pending marker means no call and no data',
+	function () {
+		$key = OBO_Travel_Weekends::cache_key( 'Lisbon', 8, '' );
+		set_transient( $key, array( 'ok' => false, 'reason' => 'pending' ), 60 );
+		queue( tool_answer( fixture() ) );
+		same( '<!-- obo-travel: no weekend data -->', shortcode( 'obo_cheapest_weekends', array( 'destination' => 'Lisbon' ) ) );
+		same( 0, count( calls() ) );
+		$GLOBALS['obo_test']['can_edit'] = true;
+		OBO_Travel_Weekends::forget_request_cache();
+		contains( 'a fetch is under way', shortcode( 'obo_cheapest_weekends', array( 'destination' => 'Lisbon' ) ) );
+		same( 0, count( calls() ) );
+	}
+);
+
+test(
+	'weekends: the pending marker is stored before the call goes out',
+	function () {
+		$key  = OBO_Travel_Weekends::cache_key( 'Lisbon', 8, '' );
+		$seen = array();
+		$GLOBALS['obo_test']['on_http'] = function () use ( $key, &$seen ) {
+			$seen = $GLOBALS['obo_test']['transients'][ $key ] ?? array();
+		};
+		queue( tool_answer( fixture() ) );
+		contains( 'Weekend prices in Lisbon', shortcode( 'obo_cheapest_weekends', array( 'destination' => 'Lisbon' ) ) );
+		same( array( 'ok' => false, 'reason' => 'pending' ), $seen['value'] ?? null, 'marker during the call' );
+		same( 60, $seen['ttl'] ?? null, 'marker ttl' );
+		same( true, only_transient()['value']['ok'] );
+		same( 12 * 3600, only_transient()['ttl'] );
+	}
+);
+
+test(
+	'weekends: a failure arriving after a success was stored does not overwrite it',
+	function () {
+		$key  = OBO_Travel_Weekends::cache_key( 'Lisbon', 8, '' );
+		$good = array(
+			'ok'          => true,
+			'destination' => 'Lisbon',
+			'rows'        => array(
+				array(
+					'check_in'  => '2027-05-14',
+					'check_out' => '2027-05-16',
+					'label'     => 'Other view',
+					'price'     => '180 USD',
+					'url'       => '',
+				),
+			),
+		);
+		// Another page view stores a good answer while this call is still open.
+		$GLOBALS['obo_test']['on_http'] = function () use ( $key, $good ) {
+			set_transient( $key, $good, 12 * 3600 );
+		};
+		queue( answer( 429, '' ) );
+		$html = shortcode( 'obo_cheapest_weekends', array( 'destination' => 'Lisbon' ) );
+		contains( 'Other view', $html );
+		$t = only_transient();
+		same( $good, $t['value'] );
+		same( 12 * 3600, $t['ttl'] );
+		same( 1, count( calls() ) );
+	}
+);
+
+test(
+	'weekends: errors that waiting cannot heal are kept 12 hours, others 1 hour',
+	function () {
+		foreach ( OBO_Travel_Weekends::LASTING_ERRORS as $code ) {
+			same( 12 * 3600, OBO_Travel_Weekends::failure_ttl( 'tool_error:' . $code ), $code );
+		}
+		foreach ( array( 'tool_error:RATE_LIMITED', 'tool_error:UPSTREAM_ERROR', 'tool_error:NO_AVAILABILITY', 'tool_error', 'rate_limited', 'unavailable', 'bad_answer', 'request_failed', 'pending' ) as $reason ) {
+			same( 3600, OBO_Travel_Weekends::failure_ttl( $reason ), $reason );
+		}
+		$GLOBALS['obo_test']['can_edit'] = true;
+		queue( answer( 200, '{"jsonrpc":"2.0","id":1,"result":{"content":[],"isError":true,"structuredContent":{"error":{"code":"UNSUPPORTED_CURRENCY","message":"x","retryable":false}}}}' ) );
+		$html = shortcode( 'obo_cheapest_weekends', array( 'destination' => 'Lisbon', 'currency' => 'XYZ' ) );
+		same( 12 * 3600, only_transient()['ttl'] );
+		contains( 'at most 12 hours', $html );
+	}
+);
+
+test(
+	'weekends: no feed check before the main query exists',
+	function () {
+		$GLOBALS['obo_test']['did_wp'] = false;
+		queue( tool_answer( fixture() ) );
+		contains( 'Weekend prices in Lisbon', shortcode( 'obo_cheapest_weekends', array( 'destination' => 'Lisbon' ) ) );
+		same( 1, count( calls() ) );
+	}
+);
+
 $failures = array(
 	'503'             => answer( 503, '{"error":"unavailable"}' ),
 	'429'             => answer( 429, '{"error":"too many"}' ),
@@ -455,13 +563,13 @@ $failures = array(
 );
 foreach ( $failures as $label => $fake ) {
 	test(
-		'weekends: ' . $label . ' gives no data, cached 1 hour, no second call',
-		function () use ( $fake ) {
+		'weekends: ' . $label . ' gives no data, cached ' . ( 'tool error' === $label ? '12 hours' : '1 hour' ) . ', no second call',
+		function () use ( $fake, $label ) {
 			queue( $fake, tool_answer( fixture() ) );
 			$html = shortcode( 'obo_cheapest_weekends', array( 'destination' => 'Lisbon' ) );
 			same( '<!-- obo-travel: no weekend data -->', $html );
 			$t = only_transient();
-			same( 3600, $t['ttl'] );
+			same( 'tool error' === $label ? 12 * 3600 : 3600, $t['ttl'] );
 			same( false, $t['value']['ok'] );
 			OBO_Travel_Weekends::forget_request_cache();
 			same( '<!-- obo-travel: no weekend data -->', shortcode( 'obo_cheapest_weekends', array( 'destination' => 'Lisbon' ) ) );

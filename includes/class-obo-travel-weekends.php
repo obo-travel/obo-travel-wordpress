@@ -9,7 +9,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Calls find_cheapest_weekends at most once per destination, weeks and currency in
- * 12 hours (1 hour after a failure), and renders a short list.
+ * 12 hours (1 hour after a failure, 12 hours when the destination, weeks or currency
+ * is not accepted), and renders a short list.
  */
 final class OBO_Travel_Weekends {
 
@@ -17,9 +18,15 @@ final class OBO_Travel_Weekends {
 	public const TOOL             = 'find_cheapest_weekends';
 	public const TRANSIENT_PREFIX = 'obo_travel_wk_';
 	public const MAX_BYTES        = 8388608;
-	public const TIMEOUT          = 10;
+	public const TIMEOUT          = 5;
+	public const PENDING_TTL      = 60;
 	public const USER_AGENT       = 'obo-travel-wordpress/0.1.0 (+https://github.com/obo-travel/obo-travel-wordpress)';
 	public const MAX_ROWS         = 26;
+
+	/**
+	 * Tool error codes that cannot heal by waiting; they are kept 12 hours.
+	 */
+	public const LASTING_ERRORS = array( 'DESTINATION_NOT_FOUND', 'DESTINATION_AMBIGUOUS', 'INVALID_INPUT', 'UNSUPPORTED_CURRENCY' );
 
 	/**
 	 * Answers already looked up in this request, by cache key.
@@ -34,7 +41,8 @@ final class OBO_Travel_Weekends {
 	 * @param array $atts Attributes (destination, weeks, currency).
 	 */
 	public static function render( array $atts ): string {
-		if ( is_feed() ) {
+		// is_feed() needs the main query; before the "wp" action there is none, so skip the check.
+		if ( did_action( 'wp' ) && is_feed() ) {
 			return '';
 		}
 		$destination = OBO_Travel_Plugin::destination( $atts['destination'] ?? '' );
@@ -67,7 +75,7 @@ final class OBO_Travel_Weekends {
 			$label = '' !== $row['label'] ? $row['label'] : $dates;
 			$html .= '<li>';
 			if ( '' !== $row['url'] ) {
-				$html .= '<a href="' . esc_url( $row['url'], array( 'https' ) ) . '" target="_blank" rel="noopener">' . esc_html( $label ) . '</a>';
+				$html .= '<a href="' . esc_url( $row['url'], array( 'https' ) ) . '" target="_blank" rel="noopener noreferrer">' . esc_html( $label ) . '</a>';
 			} else {
 				$html .= '<span>' . esc_html( $label ) . '</span>';
 			}
@@ -101,7 +109,11 @@ final class OBO_Travel_Weekends {
 	}
 
 	/**
-	 * The cached answer, or one call when nothing is cached. Never calls in the admin area.
+	 * The cached answer, or one call when nothing is cached. Never calls during an admin
+	 * request (classic admin screens). The block preview in the editor comes through the
+	 * REST block renderer, which is not an admin request: it calls once per new key.
+	 * A short "pending" marker is stored before the call so parallel page views do not
+	 * call too, and a failure never replaces a good answer stored in the meantime.
 	 *
 	 * @param string $destination Validated destination.
 	 * @param int    $weeks       1 to 26.
@@ -124,10 +136,38 @@ final class OBO_Travel_Weekends {
 				'reason' => 'admin',
 			);
 		}
+		set_transient( $key, self::fail( 'pending' ), self::PENDING_TTL );
 		$state = self::fetch( $destination, $weeks, $currency );
-		set_transient( $key, $state, $state['ok'] ? 12 * HOUR_IN_SECONDS : HOUR_IN_SECONDS );
+		if ( $state['ok'] ) {
+			set_transient( $key, $state, 12 * HOUR_IN_SECONDS );
+		} else {
+			$now = get_transient( $key );
+			if ( is_array( $now ) && ! empty( $now['ok'] ) ) {
+				$state = $now;
+			} else {
+				set_transient( $key, $state, self::failure_ttl( $state['reason'] ) );
+			}
+		}
 		self::$request_cache[ $key ] = $state;
 		return $state;
+	}
+
+	/**
+	 * How long a failure is kept: 12 hours for errors waiting cannot heal, else 1 hour.
+	 *
+	 * @param string $reason Short reason.
+	 */
+	public static function failure_ttl( string $reason ): int {
+		return self::is_lasting( $reason ) ? 12 * HOUR_IN_SECONDS : HOUR_IN_SECONDS;
+	}
+
+	/**
+	 * Whether a reason is a tool error that waiting cannot heal.
+	 *
+	 * @param string $reason Short reason.
+	 */
+	private static function is_lasting( string $reason ): bool {
+		return str_starts_with( $reason, 'tool_error:' ) && in_array( substr( $reason, 11 ), self::LASTING_ERRORS, true );
 	}
 
 	/**
@@ -191,7 +231,7 @@ final class OBO_Travel_Weekends {
 	}
 
 	/**
-	 * The arguments for wp_remote_post: exact JSON-RPC body, no redirects, 10 s, 8 MB cap.
+	 * The arguments for wp_remote_post: exact JSON-RPC body, no redirects, 5 s, 8 MB cap.
 	 *
 	 * @param string $destination Validated destination.
 	 * @param int    $weeks       1 to 26.
@@ -310,7 +350,7 @@ final class OBO_Travel_Weekends {
 	}
 
 	/**
-	 * A failure marker, kept for one hour.
+	 * A failure marker (also the short "pending" marker).
 	 *
 	 * @param string $reason Short reason.
 	 */
@@ -336,12 +376,20 @@ final class OBO_Travel_Weekends {
 				$why = __( 'set a destination of 2 to 80 characters', 'obo-travel' );
 				break;
 			case 'admin':
-				$why = __( 'nothing is fetched inside the admin area; view the page itself', 'obo-travel' );
+				$why = __( 'classic admin screens never fetch; the block preview in the editor fetches once per new destination, weeks or currency, and the page itself shows the box', 'obo-travel' );
+				break;
+			case 'pending':
+				$why = __( 'a fetch is under way; reload in a minute', 'obo-travel' );
 				break;
 			case 'empty':
 				$why = __( 'no tracked weekend prices for this destination', 'obo-travel' );
 				break;
 			default:
+				if ( self::is_lasting( $reason ) ) {
+					/* translators: %s: short technical reason such as tool_error:DESTINATION_NOT_FOUND. */
+					$why = sprintf( __( 'the server did not accept the destination, weeks or currency (%s); correct it, otherwise the next try is in at most 12 hours', 'obo-travel' ), $reason );
+					break;
+				}
 				/* translators: %s: short technical reason such as rate_limited. */
 				$why = sprintf( __( 'the server gave no data (%s); the next try is in at most one hour', 'obo-travel' ), $reason );
 		}

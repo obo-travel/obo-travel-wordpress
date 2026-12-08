@@ -1,5 +1,5 @@
 === OBO Travel hotel search ===
-Tags: hotel, search, travel, booking form, shortcode
+Tags: hotel, search, travel, hotels, shortcode
 Requires at least: 6.3
 Tested up to: 6.9
 Requires PHP: 8.1
@@ -29,8 +29,8 @@ This plugin is not in the WordPress plugin directory. Install it only from https
 
 == Privacy ==
 
-* The two forms send nothing until the visitor presses the button. Then the browser opens a page on onebookingonline.com with the values the visitor entered and the fields utm_source=github, utm_medium=wordpress and utm_campaign=obo-travel-wordpress. The new tab opens without a referrer.
-* The weekend prices block sends the destination, weeks and currency from your server to onebookingonline.com, at most twice a day per city while answers come back, and at most once an hour after a failure. No visitor data is sent.
+* The two forms send nothing until the visitor presses the button. Then the browser opens a page on onebookingonline.com with the values the visitor entered and the fields utm_source=github, utm_medium=wordpress and utm_campaign=obo-travel-wordpress. The forms ask the browser to send no referrer.
+* The weekend prices block sends the destination, weeks and currency from your server to onebookingonline.com, at most twice a day per destination, weeks and currency while answers come back, and at most once an hour after a failure (once in 12 hours when the destination, weeks or currency is not accepted). No visitor data is sent.
 * The plugin sets no cookie and stores no visitor data. Its only stored data are the cached weekend answers (transients), which uninstalling deletes.
 
 == Changelog ==

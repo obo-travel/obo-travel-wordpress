@@ -17,6 +17,13 @@ final class OBO_Travel_Forms {
 	public const VIBES  = array( 'beach', 'ski', 'party', 'spa', 'adults_only' );
 
 	/**
+	 * Counts budget boxes on the page, for a unique hint id.
+	 *
+	 * @var int
+	 */
+	private static int $planner_count = 0;
+
+	/**
 	 * The hotel search box: a GET form to /search that opens in a new tab.
 	 *
 	 * @param array $atts Attributes (destination, currency).
@@ -61,8 +68,8 @@ final class OBO_Travel_Forms {
 
 		$star_labels = array(
 			0 => __( 'Any', 'obo-travel' ),
-			3 => '3',
-			4 => '4',
+			3 => __( '3 and up', 'obo-travel' ),
+			4 => __( '4 and up', 'obo-travel' ),
 			5 => '5',
 		);
 		$vibe_labels = array(
@@ -73,10 +80,13 @@ final class OBO_Travel_Forms {
 			'adults_only' => __( 'Adults only', 'obo-travel' ),
 		);
 
+		$hint_id = 'obo-travel-budget-hint-' . ( ++self::$planner_count );
+
 		$html  = '<div class="obo-travel obo-travel--planner">';
 		$html .= self::form_open( OBO_Travel_Plugin::SITE . '/travel-budget-planner', esc_attr__( 'Trip budget planner', 'obo-travel' ), ' data-obo-travel-planner' );
 		$html .= '<label class="obo-travel__wide"><span>' . esc_html__( 'Total budget', 'obo-travel' ) . '</span>'
-			. '<input type="number" name="budget" value="' . esc_attr( $budget > 0 ? (string) $budget : '' ) . '" min="100" max="100000" step="1" inputmode="numeric" required></label>';
+			. '<input type="number" name="budget" value="' . esc_attr( $budget > 0 ? (string) $budget : '' ) . '" min="100" max="100000" step="1" inputmode="numeric" required aria-describedby="' . esc_attr( $hint_id ) . '">'
+			. '<span class="obo-travel__small" id="' . esc_attr( $hint_id ) . '">' . esc_html__( 'In your own currency on the planner page; the lowest is about 100 US dollars, converted.', 'obo-travel' ) . '</span></label>';
 		$html .= '<label><span>' . esc_html__( 'Nights', 'obo-travel' ) . '</span>' . self::select( 'n', self::NIGHTS, $nights ) . '</label>';
 		$html .= '<label><span>' . esc_html__( 'Stars', 'obo-travel' ) . '</span>' . self::select( 'stars', self::STARS, $stars, $star_labels ) . '</label>';
 		$html .= '<fieldset class="obo-travel__wide obo-travel__vibes"><legend>' . esc_html__( 'Vibe', 'obo-travel' ) . '</legend>';

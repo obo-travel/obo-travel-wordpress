@@ -25,6 +25,8 @@ function obo_test_reset(): void {
 		'enqueued'     => array(),
 		'is_admin'     => false,
 		'is_feed'      => false,
+		'did_wp'       => true,
+		'on_http'      => null,
 		'can_edit'     => false,
 		'multisite'    => false,
 		'queries'      => array(),
@@ -191,6 +193,9 @@ function wp_remote_post( string $url, array $args = array() ) {
 		'url'  => $url,
 		'args' => $args,
 	);
+	if ( is_callable( $GLOBALS['obo_test']['on_http'] ) ) {
+		call_user_func( $GLOBALS['obo_test']['on_http'] );
+	}
 	if ( ! $GLOBALS['obo_test']['http_queue'] ) {
 		return new WP_Error( 'test_queue_empty', 'no fake answer queued' );
 	}
@@ -213,8 +218,19 @@ function is_admin(): bool {
 	return $GLOBALS['obo_test']['is_admin'];
 }
 
+/**
+ * Like WordPress, is_feed() before the main query exists is a misuse (a notice there),
+ * so the fake throws to prove the plugin does not ask too early.
+ */
 function is_feed(): bool {
+	if ( ! $GLOBALS['obo_test']['did_wp'] ) {
+		throw new RuntimeException( 'is_feed() called before the main query' );
+	}
 	return $GLOBALS['obo_test']['is_feed'];
+}
+
+function did_action( string $hook ): int {
+	return ( 'wp' === $hook && $GLOBALS['obo_test']['did_wp'] ) ? 1 : 0;
 }
 
 function is_multisite(): bool {

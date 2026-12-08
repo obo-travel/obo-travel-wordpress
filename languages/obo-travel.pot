@@ -32,123 +32,147 @@ msgstr ""
 msgid "One Booking Online"
 msgstr ""
 
-#: includes/class-obo-travel-forms.php:31
+#: includes/class-obo-travel-forms.php:38
 msgid "Hotel search"
 msgstr ""
 
-#: includes/class-obo-travel-forms.php:32
+#: includes/class-obo-travel-forms.php:39
 #: assets/blocks-editor.js:74
 msgid "Destination"
 msgstr ""
 
-#: includes/class-obo-travel-forms.php:34
+#: includes/class-obo-travel-forms.php:41
 msgid "Check-in"
 msgstr ""
 
-#: includes/class-obo-travel-forms.php:35
+#: includes/class-obo-travel-forms.php:42
 msgid "Check-out"
 msgstr ""
 
-#: includes/class-obo-travel-forms.php:36
+#: includes/class-obo-travel-forms.php:43
 msgid "Adults per room"
 msgstr ""
 
-#: includes/class-obo-travel-forms.php:37
+#: includes/class-obo-travel-forms.php:44
 msgid "Rooms"
 msgstr ""
 
-#: includes/class-obo-travel-forms.php:42
+#: includes/class-obo-travel-forms.php:49
 msgid "Search hotels"
 msgstr ""
 
-#: includes/class-obo-travel-forms.php:63
+#: includes/class-obo-travel-forms.php:70
 #: assets/blocks-editor.js:86
 msgid "Any"
 msgstr ""
 
-#: includes/class-obo-travel-forms.php:69
-msgid "Beach"
-msgstr ""
-
-#: includes/class-obo-travel-forms.php:70
-msgid "Ski"
-msgstr ""
-
 #: includes/class-obo-travel-forms.php:71
-msgid "Party"
+#: assets/blocks-editor.js:86
+msgid "3 and up"
 msgstr ""
 
 #: includes/class-obo-travel-forms.php:72
-msgid "Spa"
+#: assets/blocks-editor.js:86
+msgid "4 and up"
 msgstr ""
 
-#: includes/class-obo-travel-forms.php:73
-msgid "Adults only"
+#: includes/class-obo-travel-forms.php:76
+msgid "Beach"
 msgstr ""
 
 #: includes/class-obo-travel-forms.php:77
-msgid "Trip budget planner"
+msgid "Ski"
 msgstr ""
 
 #: includes/class-obo-travel-forms.php:78
+msgid "Party"
+msgstr ""
+
+#: includes/class-obo-travel-forms.php:79
+msgid "Spa"
+msgstr ""
+
+#: includes/class-obo-travel-forms.php:80
+msgid "Adults only"
+msgstr ""
+
+#: includes/class-obo-travel-forms.php:86
+msgid "Trip budget planner"
+msgstr ""
+
+#: includes/class-obo-travel-forms.php:87
 #: assets/blocks-editor.js:84
 msgid "Total budget"
 msgstr ""
 
-#: includes/class-obo-travel-forms.php:80
+#: includes/class-obo-travel-forms.php:89
+msgid "In your own currency on the planner page; the lowest is about 100 US dollars, converted."
+msgstr ""
+
+#: includes/class-obo-travel-forms.php:90
 #: assets/blocks-editor.js:85
 msgid "Nights"
 msgstr ""
 
-#: includes/class-obo-travel-forms.php:81
+#: includes/class-obo-travel-forms.php:91
 #: assets/blocks-editor.js:86
 msgid "Stars"
 msgstr ""
 
-#: includes/class-obo-travel-forms.php:82
+#: includes/class-obo-travel-forms.php:92
 msgid "Vibe"
 msgstr ""
 
-#: includes/class-obo-travel-forms.php:88
+#: includes/class-obo-travel-forms.php:98
 msgid "Show trips"
 msgstr ""
 
 #. translators: %s: destination name.
-#: includes/class-obo-travel-weekends.php:60
+#: includes/class-obo-travel-weekends.php:68
 #, php-format
 msgid "Weekend prices in %s"
 msgstr ""
 
 #. translators: 1: check-in date, 2: check-out date.
-#: includes/class-obo-travel-weekends.php:66
+#: includes/class-obo-travel-weekends.php:74
 #, php-format
 msgid "%1$s to %2$s"
 msgstr ""
 
-#: includes/class-obo-travel-weekends.php:80
+#: includes/class-obo-travel-weekends.php:88
 msgid "Indicative, from tracked prices; the live price shows on the site."
 msgstr ""
 
-#: includes/class-obo-travel-weekends.php:336
+#: includes/class-obo-travel-weekends.php:376
 msgid "set a destination of 2 to 80 characters"
 msgstr ""
 
-#: includes/class-obo-travel-weekends.php:339
-msgid "nothing is fetched inside the admin area; view the page itself"
+#: includes/class-obo-travel-weekends.php:379
+msgid "classic admin screens never fetch; the block preview in the editor fetches once per new destination, weeks or currency, and the page itself shows the box"
 msgstr ""
 
-#: includes/class-obo-travel-weekends.php:342
+#: includes/class-obo-travel-weekends.php:382
+msgid "a fetch is under way; reload in a minute"
+msgstr ""
+
+#: includes/class-obo-travel-weekends.php:385
 msgid "no tracked weekend prices for this destination"
 msgstr ""
 
+#. translators: %s: short technical reason such as tool_error:DESTINATION_NOT_FOUND.
+#: includes/class-obo-travel-weekends.php:390
+#, php-format
+msgid "the server did not accept the destination, weeks or currency (%s); correct it, otherwise the next try is in at most 12 hours"
+msgstr ""
+
 #. translators: %s: short technical reason such as rate_limited.
-#: includes/class-obo-travel-weekends.php:346
+#: includes/class-obo-travel-weekends.php:394
 #, php-format
 msgid "the server gave no data (%s); the next try is in at most one hour"
 msgstr ""
 
 #. translators: %s: reason.
-#: includes/class-obo-travel-weekends.php:349
+#: includes/class-obo-travel-weekends.php:397
 #, php-format
 msgid "OBO Travel weekend prices: nothing shown, %s. Only people who can edit posts see this note."
 msgstr ""

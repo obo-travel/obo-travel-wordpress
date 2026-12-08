@@ -83,7 +83,7 @@
     edit: editFor([
       { name: "budget", label: __("Total budget", "obo-travel"), help: __("100 to 100000, optional.", "obo-travel") },
       { name: "nights", label: __("Nights", "obo-travel"), options: options(["2", "3", "4", "5", "7"]) },
-      { name: "stars", label: __("Stars", "obo-travel"), options: options(["0", "3", "4", "5"], [__("Any", "obo-travel"), "3", "4", "5"]) }
+      { name: "stars", label: __("Stars", "obo-travel"), options: options(["0", "3", "4", "5"], [__("Any", "obo-travel"), __("3 and up", "obo-travel"), __("4 and up", "obo-travel"), "5"]) }
     ]),
     save: save
   });
